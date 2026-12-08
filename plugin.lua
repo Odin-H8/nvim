@@ -25,7 +25,9 @@ vim.pack.add({
 	{ src = "https://github.com/windwp/nvim-autopairs" },
 	{ src = "https://github.com/neanias/everforest-nvim" },
 	{ src = "https://github.com/rachartier/tiny-inline-diagnostic.nvim" },
-	{ src = "https://github.com/lewis6991/gitsigns.nvim" }
+	{ src = "https://github.com/lewis6991/gitsigns.nvim" },
+	{ src = "https://github.com/rachartier/tiny-code-action.nvim" },
+	{ src = "https://github.com/emrearmagan/atlas.nvim" }
 })
 
 vim.cmd("packadd nvim.undotree")
@@ -48,6 +50,10 @@ require "tiny-inline-diagnostic".setup({
 	}
 })
 
+require "tiny-code-action".setup({
+	backend = "vim"
+})
+
 require "nvim-autopairs".setup({
 	disable_filetype = { "TelescopePrompt", "spectre_panel", "fff_input" }
 })
@@ -56,8 +62,8 @@ require "fff".setup({
 	keymaps = {
 		move_up = { "<Tab>", "<Up>" },
 		move_down = { "<S-tab>", "<Down>" },
-		toggle_select = { },
-		cycle_grep_modes = '<C-f>',
+		toggle_select = {},
+		cycle_grep_modes = '<C-f>'
 	}
 })
 
@@ -139,10 +145,9 @@ require "conform".setup({
 	},
 	format_on_save = {
 		timeout_ms = 1000,
-		lsp_format = "fallback",
-	},
+		lsp_format = "never"
+	}
 })
-
 
 -- require "dap-view".setup({
 -- 	winbar = {

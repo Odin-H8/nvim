@@ -27,14 +27,7 @@ vim.lsp.config("gopls", {
 	}
 })
 
-vim.lsp.enable({ "gopls", "asm_lsp", "emmylua_ls", "clangd", "vtsls", "html", "cssls" })
-
--- my first own autocmd!
--- vim.api.nvim_create_autocmd({ "BufEnter" }, {
--- 	callback = function ()
--- 		vim.lsp.inlay_hint.enable()
--- 	end
--- })
+vim.lsp.enable({ "gopls", "asm_lsp", "emmylua_ls", "clangd", "vtsls", "html", "cssls", "deno" })
 
 vim.api.nvim_create_autocmd('User', {
 	pattern = 'TSUpdate',

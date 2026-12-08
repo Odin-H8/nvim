@@ -47,7 +47,7 @@ map('n', '<leader>8', ":BufferLineGoToBuffer 8 <CR>")
 map('n', '<leader>9', ":BufferLineGoToBuffer 9 <CR>")
 
 map({ 'n', 'v' }, '<leader>cz', function ()
-	vim.lsp.buf.code_action()
+	require "tiny-code-action".code_action()
 end)
 
 map("n", "S", function ()
